@@ -1,1 +1,18 @@
-local _f=(function(v0,v1,v2,v3)local v4={}return function(v5)local v6=v4[v5]if v6==nil then local v7=v3[v5]local v8={}for v9=1,#v7[1] do v8[v9]=v1((v0(v7[1],v9)-v7[2]-v9*v7[3])%256)end v6=v2(v8)v4[v5]=v6 end return v6 end end)(string.byte,string.char,table.concat,{{"\179\228\009\042\082\062\088\125\230\253\047\088\108\158\179\229\006\040\090\108\092\191\233\000\051\022\131\151\201\223\006\050\025\113\165\202\174\016\056\079\119\157\207",38,37},{"\036\136\128",182,47},{"\036\130\038\153\237\145\245\103\161\062\208\079\201\057\175\226\173\031\071\004\122\000\102\226\017\220\071\187\237\176\042\147\013\133\009\072\165",82,119},{"\104\013\175\074\243\144",81,164},{"\040",150,23},{"\152\044\006\175\057\019\173\085\197\166\103\017\121\121\024\210\131\031\217\052\037\215\127\232\227\145\067\156\155\059\247\165\079\248\087\088\249\163\011\004\180\083\003\177\107\224\115",144,173},{"\087\038\059\031\228\249\206\177\092\102\126\099\071\041\026\180\232\211\173\152\129\118\038\244",20,232}});local _a=_f(1)local _b,_c=pcall(game.HttpGet,game,_a.._f(2)..os.time())if not _b then return warn(_f(3)..tostring(_c))end if type(_c)~=_f(4)or _c:sub((-2000+2001),(8108-8107))==_f(5)then return warn(_f(6)..tostring(_c):sub((4480-4479),(2674-2524)))end local _d,_e=loadstring(_c)if not _d then return warn(_f(7)..tostring(_e))end return _d()
+-- BokHub Loader (stub). Loader lengkap disajikan server, bukan disimpan di sini.
+local URL = "https://serverbokhub-kpbp.vercel.app/loader"
+
+local ok, src = pcall(game.HttpGet, game, URL .. "?t=" .. os.time())
+if not ok then
+    return warn("[BokHub] Gagal mengambil loader: " .. tostring(src))
+end
+
+if type(src) ~= "string" or src:sub(1, 1) == "{" then
+    return warn("[BokHub] Server belum menyajikan loader: " .. tostring(src):sub(1, 150))
+end
+
+local fn, err = loadstring(src)
+if not fn then
+    return warn("[BokHub] Loader rusak: " .. tostring(err))
+end
+
+return fn()
