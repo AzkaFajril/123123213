@@ -1,7 +1,7 @@
 if not game:IsLoaded() then game.Loaded:Wait() end
 
 local ok, source = pcall(function()
-    return game:HttpGet("https://serverbokhub-kpbp.vercel.app/loader")
+    return game:HttpGet("https://api.bokhubapi.cc.cd/loader")
 end)
 if not ok or type(source) ~= "string" then
     return warn("[BokHub] Gagal ambil loader: " .. tostring(source))
